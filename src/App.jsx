@@ -13,6 +13,7 @@ import Container from '@mui/material/Container';
 import Portfolio from './Pages/Portfolio';
 import Contact from './Pages/Contact';
 import Pricing from './Pages/Pricing';
+import Footer from './Component/Footer';
 function App() {
   return (
 // https://spike-nextjs-pro-dark.vercel.app/frontend-pages/homepage
@@ -36,6 +37,7 @@ function App() {
             <Home />
           </Route>
         </Switch>
+        <Footer/>
       </Router>
     </div>
   );

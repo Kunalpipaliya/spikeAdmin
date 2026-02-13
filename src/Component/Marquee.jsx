@@ -1,63 +1,54 @@
-import Alert from '@mui/material/Alert'
-import React from 'react'
-import WhatshotIcon from '@mui/icons-material/Whatshot';
-import AttractionsIcon from '@mui/icons-material/Attractions';
+import React from 'react';
+import { Box, Typography, Container, Alert } from '@mui/material';
+import { keyframes } from '@mui/system';
+
+// 1. Define the Infinite Scroll Animation
+const scroll = keyframes`
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+`;
+
 const Marquee = () => {
+  const logos = ["Google", "Microsoft", "Amazon", "Netflix", "Apple", "Meta"];
+  const colors=["primary","secondary","success","info","error","warning"]
+
   return (
-    <div className='px-5 py-5' style={{background:'#15263a'}}>
-    <marquee behavior="" direction="left" scrollamount="5">
-        <div className="d-flex gap-4">
+    <Box sx={{ py: 5, overflow: 'hidden', bgcolor: 'background.default' }}>
+      <Typography variant="h6" textAlign="center" sx={{ mb: 4, fontWeight: 'bold', color: 'text.secondary' }}>
+        TRUSTED BY INDUSTRY LEADERS
+      </Typography>
 
-        <Alert severity='error' icon={<WhatshotIcon/>} >Firebase</Alert>
-        <Alert severity='warning' icon={<AttractionsIcon/>} >Matrial Ui</Alert>
-        <Alert severity='error' icon={<WhatshotIcon/>} >50+ UI Component</Alert>
-        <Alert severity='info' icon={<WhatshotIcon/>} >90+ Page Template</Alert>
-        <Alert severity='success' icon={<WhatshotIcon/>} >6 Theme Colors</Alert>
-        <Alert severity='primary' icon={<WhatshotIcon/>} >NextAuth</Alert>
-        <Alert severity='error' icon={<WhatshotIcon/>} >Firebase</Alert>
-        <Alert severity='warning' icon={<AttractionsIcon/>} >Matrial Ui</Alert>
-        <Alert severity='error' icon={<WhatshotIcon/>} >50+ UI Component</Alert>
-        <Alert severity='info' icon={<WhatshotIcon/>} >90+ Page Template</Alert>
-        <Alert severity='success' icon={<WhatshotIcon/>} >6 Theme Colors</Alert>
-        <Alert severity='primary' icon={<WhatshotIcon/>} >NextAuth</Alert>
-        </div>
-    </marquee>
-    <marquee behavior="" direction="right" scrollamount="10" className="mt-2">
-        <div className="d-flex gap-4">
+      {/* Main Container */}
+      <Box
+        sx={{
+          display: 'flex',
+          width: 'max-content', // Important: Ensures the container is as wide as the content
+          animation: `${scroll} 20s linear infinite`, // Adjust time (20s) for speed
+          '&:hover': { animationPlayState: 'paused' }, // Interaction: pause on hover
+        }}
+      >
+        {/* Render the logos twice for a seamless loop */}
+        {[...logos, ...logos].map((logo, index) => (
+          <Alert
+            severity='warning'
+            key={index}
+            sx={{
+              mx: 4,
+              fontSize: '1.5rem',
+              fontWeight: 800,
+              letterSpacing: 2,
+              whiteSpace: 'nowrap',
+              // Add a slight "glass" or "grayscale" effect common in Spike
+            
+              
+            }}
+          >
+            {logo}
+          </Alert>
+        ))}
+      </Box>
+    </Box>
+  );
+};
 
-        <Alert severity='error' icon={<WhatshotIcon/>} >Firebase</Alert>
-        <Alert severity='warning' icon={<AttractionsIcon/>} >Matrial Ui</Alert>
-        <Alert severity='error' icon={<WhatshotIcon/>} >50+ UI Component</Alert>
-        <Alert severity='info' icon={<WhatshotIcon/>} >90+ Page Template</Alert>
-        <Alert severity='success' icon={<WhatshotIcon/>} >6 Theme Colors</Alert>
-        <Alert severity='primary' icon={<WhatshotIcon/>} >NextAuth</Alert>
-        <Alert severity='error' icon={<WhatshotIcon/>} >Firebase</Alert>
-        <Alert severity='warning' icon={<AttractionsIcon/>} >Matrial Ui</Alert>
-        <Alert severity='error' icon={<WhatshotIcon/>} >50+ UI Component</Alert>
-        <Alert severity='info' icon={<WhatshotIcon/>} >90+ Page Template</Alert>
-        <Alert severity='success' icon={<WhatshotIcon/>} >6 Theme Colors</Alert>
-        <Alert severity='primary' icon={<WhatshotIcon/>} >NextAuth</Alert>
-        </div>
-    </marquee>
-    <marquee behavior="" direction="left" scrollamount="15" className="mt-2">
-        <div className="d-flex gap-4">
-
-        <Alert severity='warning' icon={<AttractionsIcon/>} >Matrial Ui</Alert>
-        <Alert severity='info' icon={<WhatshotIcon/>} >90+ Page Template</Alert>
-        <Alert severity='error' icon={<WhatshotIcon/>} >Firebase</Alert>
-        <Alert severity='success' icon={<WhatshotIcon/>} >6 Theme Colors</Alert>
-        <Alert severity='error' icon={<WhatshotIcon/>} >50+ UI Component</Alert>
-        <Alert severity='error' icon={<WhatshotIcon/>} >Firebase</Alert>
-        <Alert severity='primary' icon={<WhatshotIcon/>} >NextAuth</Alert>
-        <Alert severity='warning' icon={<AttractionsIcon/>} >Matrial Ui</Alert>
-        <Alert severity='error' icon={<WhatshotIcon/>} >50+ UI Component</Alert>
-        <Alert severity='success' icon={<WhatshotIcon/>} >6 Theme Colors</Alert>
-        <Alert severity='primary' icon={<WhatshotIcon/>} >NextAuth</Alert>
-        <Alert severity='info' icon={<WhatshotIcon/>} >90+ Page Template</Alert>
-        </div>
-    </marquee>
-    </div>
-  )
-}
-
-export default Marquee
+export default Marquee;
